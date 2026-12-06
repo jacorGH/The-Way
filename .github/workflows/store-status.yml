@@ -1,0 +1,34 @@
+# Store status: asks App Store Connect and Google Play how this app is doing (review, TestFlight, testing tracks) and
+# keeps the answer in status.json on the "status" branch, where GitMobile reads it. Runs every 6 hours, and when you
+# tap Check now in GitMobile.
+name: Store status
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+permissions:
+  contents: write
+concurrency: store-status
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Ask the stores
+        env:
+          APP_ID: ${{ vars.APP_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: node .github/scripts/store-status.mjs "$RUNNER_TEMP/status.json"
+      - name: Save it on the status branch
+        run: |
+          cd "$RUNNER_TEMP" && rm -rf out && mkdir out && cd out && git init -q -b status
+          cp ../status.json .
+          git add status.json
+          git -c user.name="Store status" -c user.email="store-status@users.noreply.github.com" commit -q -m "Store status · $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" status
