@@ -1,0 +1,80 @@
+{
+  "checkedAt": "2026-12-12T09:47:35.348Z",
+  "appId": "com.jacobcooper.theway",
+  "name": "The Way",
+  "apple": {
+    "name": "The Way: An Eyewitness Account",
+    "appleId": "6835290407",
+    "versions": [
+      {
+        "version": "1.0.0",
+        "state": "WAITING_FOR_REVIEW",
+        "storeState": "WAITING_FOR_REVIEW",
+        "created": "2026-11-15T19:28:37-08:00"
+      }
+    ],
+    "submission": {
+      "state": "WAITING_FOR_REVIEW",
+      "submitted": "2026-11-26T14:34:03.044Z"
+    },
+    "builds": [
+      {
+        "version": "",
+        "build": "9",
+        "uploaded": "2026-11-19T11:57:32-08:00",
+        "processing": "VALID",
+        "expired": false,
+        "external": "",
+        "internal": ""
+      },
+      {
+        "version": "",
+        "build": "8",
+        "uploaded": "2026-11-19T08:17:11-08:00",
+        "processing": "VALID",
+        "expired": false,
+        "external": "",
+        "internal": ""
+      },
+      {
+        "version": "",
+        "build": "6",
+        "uploaded": "2026-11-17T15:57:13-08:00",
+        "processing": "VALID",
+        "expired": false,
+        "external": "",
+        "internal": ""
+      }
+    ]
+  },
+  "google": {
+    "tracks": [
+      {
+        "track": "internal",
+        "releases": [
+          {
+            "name": "10 (1.0.0)",
+            "status": "completed",
+            "versionCodes": [
+              "10"
+            ],
+            "fraction": null
+          }
+        ]
+      },
+      {
+        "track": "New Testers",
+        "releases": [
+          {
+            "name": "10 (1.0.0)",
+            "status": "completed",
+            "versionCodes": [
+              "10"
+            ],
+            "fraction": null
+          }
+        ]
+      }
+    ]
+  }
+}
